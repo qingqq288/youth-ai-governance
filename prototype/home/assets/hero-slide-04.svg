@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <defs>
+    <linearGradient id="s4-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#05101f"/>
+      <stop offset=".55" stop-color="#081b33"/>
+      <stop offset="1" stop-color="#0a2444"/>
+    </linearGradient>
+    <radialGradient id="s4-glow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#c9a45c" stop-opacity=".3"/>
+      <stop offset=".45" stop-color="#1f6fc4" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#061528" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="s4-line" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e6ce9a" stop-opacity=".05"/>
+      <stop offset=".45" stop-color="#e6ce9a" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#4aa8ff" stop-opacity=".1"/>
+    </linearGradient>
+    <linearGradient id="s4-blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4aa8ff" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#73c0ff" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#4aa8ff" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="s4-grid" width="84" height="84" patternUnits="userSpaceOnUse">
+      <path d="M84 0H0V84" fill="none" stroke="#b8d7ff" stroke-opacity=".075" stroke-width="1"/>
+    </pattern>
+    <filter id="s4-blur" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="46"/>
+    </filter>
+  </defs>
+
+  <rect width="1920" height="1080" fill="url(#s4-bg)"/>
+  <rect width="1920" height="1080" fill="url(#s4-grid)"/>
+  <ellipse cx="1470" cy="470" rx="640" ry="520" fill="url(#s4-glow)"/>
+
+  <!-- constellation network, right side -->
+  <g fill="none" stroke="url(#s4-line)" stroke-width="1.1">
+    <path d="M1130 170L1330 300L1260 530L1480 650L1710 480L1800 690"/>
+    <path d="M1330 300L1510 190L1710 480"/>
+    <path d="M1260 530L1140 760L1480 650"/>
+    <path d="M1480 650L1660 850L1800 690"/>
+    <path d="M1330 300L1480 650"/>
+    <path d="M1510 190L1800 690" opacity=".55"/>
+    <path d="M1130 170L1510 190" opacity=".4"/>
+    <path d="M1140 760L900 620" opacity=".35"/>
+  </g>
+  <g>
+    <circle cx="1130" cy="170" r="5" fill="#e6ce9a"/>
+    <circle cx="1330" cy="300" r="7" fill="#7cc7ff"/>
+    <circle cx="1260" cy="530" r="4" fill="#e6ce9a"/>
+    <circle cx="1480" cy="650" r="8" fill="#9fd6ff"/>
+    <circle cx="1710" cy="480" r="6" fill="#e6ce9a"/>
+    <circle cx="1800" cy="690" r="4" fill="#7cc7ff"/>
+    <circle cx="1510" cy="190" r="4" fill="#cfe7ff"/>
+    <circle cx="1140" cy="760" r="3.6" fill="#7cc7ff"/>
+    <circle cx="1660" cy="850" r="4" fill="#e6ce9a"/>
+  </g>
+  <g opacity=".6">
+    <circle cx="1330" cy="300" r="26" fill="none" stroke="#9fd6ff" stroke-opacity=".35"/>
+    <circle cx="1480" cy="650" r="34" fill="none" stroke="#c9a45c" stroke-opacity=".35"/>
+    <circle cx="1710" cy="480" r="22" fill="none" stroke="#9fd6ff" stroke-opacity=".28"/>
+  </g>
+
+  <!-- golden gate -->
+  <g transform="translate(1480 500)" fill="none">
+    <circle r="300" stroke="#e6ce9a" stroke-opacity=".22" stroke-width="1.2"/>
+    <circle r="238" stroke="#e6ce9a" stroke-opacity=".14" stroke-width="1" stroke-dasharray="1 9"/>
+    <circle r="170" stroke="url(#s4-line)" stroke-width="1.6"/>
+    <path d="M-300 0H300M0 -300V300" stroke="#e6ce9a" stroke-opacity=".16"/>
+    <path d="M-212 -212L212 212M-212 212L212 -212" stroke="#e6ce9a" stroke-opacity=".11"/>
+    <circle r="6" fill="#e6ce9a" opacity=".9"/>
+  </g>
+
+  <path d="M0 1080L1920 0" stroke="url(#s4-blue)" stroke-width="2"/>
+  <path d="M0 940L1920 0" stroke="url(#s4-blue)" stroke-width="1" opacity=".7"/>
+  <circle cx="1470" cy="500" r="360" fill="none" stroke="#4aa8ff" stroke-opacity=".08" stroke-width="42" filter="url(#s4-blur)"/>
+
+  <g fill="#d9ecff">
+    <circle cx="1760" cy="140" r="2" opacity=".55"/>
+    <circle cx="1160" cy="340" r="1.8" opacity=".45"/>
+    <circle cx="1850" cy="920" r="2.2" opacity=".5"/>
+    <circle cx="980" cy="860" r="1.6" opacity=".35"/>
+    <circle cx="1240" cy="930" r="1.4" opacity=".4"/>
+    <circle cx="1700" cy="1040" r="1.4" opacity=".35"/>
+  </g>
+</svg>

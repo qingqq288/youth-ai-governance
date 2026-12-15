@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <defs>
+    <linearGradient id="s2-bg" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#041020"/>
+      <stop offset=".5" stop-color="#071d39"/>
+      <stop offset="1" stop-color="#0c315f"/>
+    </linearGradient>
+    <radialGradient id="s2-glow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#1f7ae0" stop-opacity=".55"/>
+      <stop offset=".6" stop-color="#0e4c91" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#061528" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="s2-wave-a" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#4aa8ff" stop-opacity="0"/>
+      <stop offset=".35" stop-color="#4aa8ff" stop-opacity=".55"/>
+      <stop offset=".7" stop-color="#8fd4ff" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#4aa8ff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="s2-wave-b" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#c9a45c" stop-opacity="0"/>
+      <stop offset=".55" stop-color="#e6ce9a" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#c9a45c" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="s2-dots" width="42" height="42" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#b9dcff" fill-opacity=".2"/>
+    </pattern>
+    <filter id="s2-blur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="28"/>
+    </filter>
+  </defs>
+
+  <rect width="1920" height="1080" fill="url(#s2-bg)"/>
+  <rect width="1920" height="1080" fill="url(#s2-dots)"/>
+  <ellipse cx="1480" cy="380" rx="660" ry="540" fill="url(#s2-glow)"/>
+
+  <g fill="none" transform="translate(0 40)">
+    <path d="M620 1020 C 900 760, 1180 900, 1450 560 S 1820 180, 2000 240" stroke="url(#s2-wave-a)" stroke-width="2.2" filter="url(#s2-blur)" opacity=".8"/>
+    <path d="M640 1040 C 920 800, 1200 930, 1460 600 S 1830 220, 2010 280" stroke="url(#s2-wave-a)" stroke-width="1.6"/>
+    <path d="M700 1080 C 960 850, 1240 980, 1500 640 S 1850 300, 2030 340" stroke="url(#s2-wave-a)" stroke-width="1" opacity=".65"/>
+    <path d="M560 960 C 860 700, 1140 820, 1410 480 S 1790 140, 1970 180" stroke="url(#s2-wave-b)" stroke-width="1.2" opacity=".75"/>
+    <path d="M520 900 C 820 660, 1100 760, 1380 430 S 1760 100, 1940 140" stroke="url(#s2-wave-a)" stroke-width=".8" opacity=".48"/>
+    <path d="M760 1080 C 1000 860, 1260 1020, 1520 700 S 1880 380, 2060 420" stroke="url(#s2-wave-b)" stroke-width=".8" opacity=".5"/>
+  </g>
+
+  <g fill="none" stroke="#8ecbff" stroke-opacity=".14" stroke-width="1">
+    <path d="M1100 0V1080M1180 0V1080M1260 0V1080M1340 0V1080M1420 0V1080M1500 0V1080M1580 0V1080M1660 0V1080M1740 0V1080M1820 0V1080"/>
+  </g>
+
+  <g fill="#cfe7ff">
+    <circle cx="1512" cy="210" r="2.4" opacity=".6"/>
+    <circle cx="1370" cy="712" r="2" opacity=".5"/>
+    <circle cx="1786" cy="826" r="1.8" opacity=".5"/>
+    <circle cx="1120" cy="144" r="1.6" opacity=".45"/>
+    <circle cx="1650" cy="1010" r="2.2" opacity=".45"/>
+    <circle cx="990" cy="890" r="1.4" opacity=".35"/>
+  </g>
+  <g fill="#e6ce9a">
+    <circle cx="1740" cy="432" r="2.6" opacity=".75"/>
+    <circle cx="1290" cy="896" r="1.8" opacity=".55"/>
+    <circle cx="1602" cy="96" r="1.6" opacity=".5"/>
+  </g>
+
+  <linearGradient id="s2-left" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#041020" stop-opacity=".86"/>
+    <stop offset=".48" stop-color="#041020" stop-opacity=".42"/>
+    <stop offset="1" stop-color="#041020" stop-opacity="0"/>
+  </linearGradient>
+  <rect width="1920" height="1080" fill="url(#s2-left)"/>
+</svg>

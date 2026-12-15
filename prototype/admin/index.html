@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#061528">
+  <meta name="description" content="《生成式人工智能青少年模式的多主体协同治理机制研究》项目数字展厅演示后台（纯前端原型）。">
+  <title>演示后台 · 项目数字展厅</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23061528'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23DFEAF8' stroke-opacity='.45'/%3E%3Cellipse cx='32' cy='32' rx='20' ry='8' fill='none' stroke='%23C9A45C' transform='rotate(-30 32 32)'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23C9A45C'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-body">
+  <a class="skip-link" href="#admin-main">跳到主要内容</a>
+
+  <!-- ============================== 登录页 ============================== -->
+  <section class="login-view" id="login-view" aria-labelledby="login-title">
+    <div class="login-brand" aria-hidden="true">
+      <div class="login-brand__grid"></div>
+      <div class="login-brand__orbit">
+        <span class="lbo lbo--a"></span>
+        <span class="lbo lbo--b"></span>
+        <span class="lbo lbo--c"></span>
+        <span class="lbo-core">青少年</span>
+        <span class="lbo-node lbo-node--a"></span>
+        <span class="lbo-node lbo-node--b"></span>
+        <span class="lbo-node lbo-node--c"></span>
+      </div>
+      <div class="login-brand__top">
+        <span class="brand-mark">
+          <svg viewBox="0 0 48 48" fill="none">
+            <circle cx="24" cy="24" r="20.5" stroke="currentColor" stroke-opacity=".28" stroke-width="1"/>
+            <ellipse cx="24" cy="24" rx="20.5" ry="8.6" stroke="currentColor" stroke-opacity=".52" stroke-width="1" transform="rotate(-32 24 24)"/>
+            <ellipse cx="24" cy="24" rx="20.5" ry="8.6" stroke="currentColor" stroke-opacity=".22" stroke-width="1" transform="rotate(42 24 24)"/>
+            <circle cx="24" cy="24" r="5.2" fill="#C9A45C"/>
+            <circle cx="41.5" cy="15.5" r="1.8" fill="#4AA8FF"/>
+          </svg>
+        </span>
+        <span class="login-brand__name">生成式人工智能青少年模式<br><em>多主体协同治理机制研究</em></span>
+      </div>
+      <div class="login-brand__main">
+        <span class="login-brand__kicker">PROJECT DIGITAL SHOWROOM</span>
+        <p class="login-brand__title">把研究过程，<br>变成可持续更新的<br><b>数字档案</b></p>
+        <p class="login-brand__desc">项目数字展厅 · 演示管理后台。用于展示“管理员可替换首页内容与图片”的交互效果。</p>
+      </div>
+      <div class="login-brand__foot">
+        <span>大学生科技创新研究项目</span>
+        <span>ADMIN DEMO / 2026</span>
+      </div>
+    </div>
+
+    <div class="login-panel">
+      <div class="login-card">
+        <span class="admin-eyebrow admin-eyebrow--blue">ADMIN CONSOLE / 演示后台</span>
+        <h1 id="login-title">管理员登录</h1>
+        <p class="login-sub">登录后可以替换首页图片、编辑文案与成果数据。修改保存在当前浏览器，用于演示“后台修改 → 首页变化”的完整链路。</p>
+
+        <div class="login-demo-note">
+          <span class="login-demo-note__tag">原型说明</span>
+          <span>这不是正式安全认证，也未连接数据库或文件服务器。</span>
+        </div>
+
+        <form id="login-form" novalidate>
+          <div class="field">
+            <label for="login-user">管理员账号</label>
+            <input id="login-user" name="username" type="text" autocomplete="username" placeholder="请输入账号" required>
+          </div>
+          <div class="field">
+            <label for="login-pass">密码</label>
+            <div class="password-wrap">
+              <input id="login-pass" name="password" type="password" autocomplete="current-password" placeholder="请输入密码" required>
+              <button class="password-toggle" type="button" id="toggle-pass" aria-controls="login-pass" aria-label="显示密码" aria-pressed="false">显示</button>
+            </div>
+          </div>
+          <p class="form-error" id="login-error" role="alert" hidden></p>
+          <button class="admin-btn admin-btn--primary admin-btn--block" type="submit">
+            <span>进入演示后台</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </form>
+
+        <div class="demo-cred">
+          <div class="demo-cred__row">
+            <span class="demo-cred__label">演示账号</span>
+            <code>admin</code>
+            <span class="demo-cred__label">演示密码</span>
+            <code>youth2026</code>
+          </div>
+          <button type="button" class="demo-fill" id="fill-demo">填入演示账号</button>
+        </div>
+
+        <a class="login-back" href="../home/index.html">
+          <span aria-hidden="true">←</span> 返回项目首页
+        </a>
+      </div>
+      <p class="login-legal">© 2026 项目数字展厅 · 本页面为视觉方案演示原型</p>
+    </div>
+  </section>
+
+  <!-- ============================== 后台工作台 ============================== -->
+  <div class="admin-shell" id="admin-shell" hidden>
+    <header class="admin-topbar">
+      <a class="admin-topbar__brand" href="../home/index.html" target="_blank" rel="noopener" aria-label="打开项目首页（新窗口）">
+        <span class="admin-topbar__mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none">
+            <circle cx="24" cy="24" r="20.5" stroke="currentColor" stroke-opacity=".28" stroke-width="1"/>
+            <ellipse cx="24" cy="24" rx="20.5" ry="8.6" stroke="currentColor" stroke-opacity=".52" stroke-width="1" transform="rotate(-32 24 24)"/>
+            <ellipse cx="24" cy="24" rx="20.5" ry="8.6" stroke="currentColor" stroke-opacity=".22" stroke-width="1" transform="rotate(42 24 24)"/>
+            <circle cx="24" cy="24" r="5.2" fill="#C9A45C"/>
+            <circle cx="41.5" cy="15.5" r="1.8" fill="#4AA8FF"/>
+          </svg>
+        </span>
+        <span class="admin-topbar__brand-text">
+          <strong>项目数字展厅</strong>
+          <span>演示后台</span>
+        </span>
+      </a>
+
+      <div class="save-status" id="save-status" data-state="saved" role="status" aria-live="polite">
+        <i class="save-status__dot" aria-hidden="true"></i>
+        <span id="save-status-text">已载入</span>
+      </div>
+
+      <div class="admin-topbar__actions">
+        <button class="admin-btn admin-btn--topbar" type="button" id="reset-all">恢复默认内容</button>
+        <button class="admin-btn admin-btn--topbar admin-btn--topbar-primary" type="button" id="save-now">保存并应用</button>
+        <a class="admin-btn admin-btn--topbar" id="view-home" href="../home/index.html" target="_blank" rel="noopener">查看首页 ↗</a>
+        <button class="admin-btn admin-btn--topbar admin-btn--quiet" type="button" id="logout">退出</button>
+      </div>
+    </header>
+
+    <div class="admin-workspace">
+      <aside class="admin-sidebar" aria-label="后台板块导航">
+        <span class="admin-sidebar__label">首页内容板块</span>
+        <nav class="side-nav" id="admin-nav" aria-label="首页内容板块"></nav>
+        <div class="side-tip">
+          <span class="side-tip__badge">本机演示</span>
+          <p>修改保存在浏览器 localStorage，刷新或重新打开仍生效；更换设备/浏览器不会同步。正式后台将使用 PostgreSQL 与对象存储。</p>
+        </div>
+      </aside>
+
+      <main class="admin-main" id="admin-main" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <div class="toast admin-toast" id="admin-toast" role="status" aria-live="polite"></div>
+
+  <dialog class="library-modal" id="library-modal" aria-labelledby="library-title">
+    <div class="library-head">
+      <div>
+        <span class="admin-eyebrow admin-eyebrow--blue">DEMO LIBRARY / 16 张</span>
+        <h2 id="library-title">演示图库</h2>
+        <p>Unsplash 演示图片，仅用于展示更换效果，不代表项目实拍。点击任意图片即可替换当前图片槽位。</p>
+      </div>
+      <button type="button" class="library-close" id="library-close" aria-label="关闭演示图库">×</button>
+    </div>
+    <div class="library-grid" id="library-grid"></div>
+  </dialog>
+
+  <script src="../shared/store.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

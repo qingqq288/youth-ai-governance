@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>管理后台说明 · 项目数字展厅</title>
+<style>
+  :root { color-scheme: light; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #061528; color: #e8eef7;
+    font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "SimSun", Georgia, serif; }
+  .card { max-width: 560px; padding: 40px 36px; border: 1px solid rgba(201,164,92,.45); background: rgba(255,255,255,.04); }
+  .eyebrow { font-family: system-ui, sans-serif; letter-spacing: .18em; font-size: 12px; color: #c9a45c; }
+  h1 { margin: 14px 0 18px; font-size: 26px; font-weight: 600; line-height: 1.4; }
+  p { margin: 0 0 14px; line-height: 1.9; font-size: 15px; color: #c7d3e3; }
+  a.btn { display: inline-block; margin-top: 14px; padding: 10px 20px; border: 1px solid #c9a45c; color: #e8c987; text-decoration: none; font-size: 14px; }
+  .rule { width: 48px; height: 1px; background: #c9a45c; margin: 22px 0; }
+  small { color: #8fa2bb; font-family: system-ui, sans-serif; }
+</style>
+</head>
+<body>
+  <main class="card">
+    <span class="eyebrow">PUBLIC STATIC EDITION</span>
+    <h1>本站当前为静态公开展厅</h1>
+    <div class="rule"></div>
+    <p>公开展示版本部署在 GitHub Pages 上，不提供在线写后台；原版的管理员登录、数据库与文件上传功能需要服务器运行环境（Node.js + SQLite）。</p>
+    <p>需要更新内容时，由维护者在本地完成修改后重新执行 <code>npm run build:static</code> 并发布静态产物即可。</p>
+    <a class="btn" href="/youth-ai-governance/">← 返回展厅首页</a>
+    <p style="margin-top:22px"><small>如需完整后台版本，可在自有服务器上按仓库 README 的部署说明运行完整版。</small></p>
+  </main>
+</body>
+</html>

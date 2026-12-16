@@ -1,9 +1,15 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { getAchievementById } from '@/lib/content';
+import { getAchievementById, getAchievementsData } from '@/lib/content';
 
 const STATUS_CLASS = { pending: '', active: 'is-active', done: 'is-done', muted: '' };
 const VERIFY_LABEL = { unverified: '待核实', partial: '部分核实', verified: '已核实' };
+
+// 仅静态导出时生效：枚举全部成果详情页，供 next export 预渲染
+export async function generateStaticParams() {
+  if (process.env.STATIC_EXPORT !== '1') return [];
+  return getAchievementsData().achievements.map((item) => ({ id: String(item.id) }));
+}
 
 export async function generateMetadata({ params }) {
   const { id } = await params;

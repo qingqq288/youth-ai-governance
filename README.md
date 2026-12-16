@@ -254,3 +254,52 @@ COOKIE_SECURE=true PORT=3000 npm run start
 - [docs/02-homepage-visual-spec.md](docs/02-homepage-visual-spec.md)：首页与内页视觉规范（V1.0 实现版）
 - [docs/03-deployment.md](docs/03-deployment.md)：Docker / 手动部署、HTTPS、备份与恢复
 - [docs/04-test-report.md](docs/04-test-report.md)：构建与端到端测试报告
+
+---
+
+## 11. 静态发布（GitHub Pages / 任意静态托管）
+
+公开展示可零成本托管在 GitHub Pages：`gh-pages` 分支保存的是本仓库 `app/(site)` 公开页面导出的纯静态产物（HTML + CSS + JS + 图片），不休眠、不扣点、无水印。
+
+### 11.1 本地构建静态产物
+
+前提：本地已有 `data/app.db` 与 `data/uploads/`（实际文案与配图），然后执行：
+
+```bash
+npm run build:static
+# 等价于 STATIC_EXPORT=1 STATIC_BASE_PATH=/youth-ai-governance next build + 产物后处理
+```
+
+脚本 `scripts/build-static.mjs` 会依次完成：
+
+1. 以 `STATIC_EXPORT=1` 运行 `next build`（`output: 'export'`），只构建公开页面；`app/api/**` 与 `app/admin/**` 已改名为 `*.server.js`，仅在服务端模式（`pageExtensions` 含 `server.js`）下生效，不进入静态导出；
+2. 把 `data/uploads/` 复制为 `out/uploads/`；
+3. 把页面里的 `/api/media/<id>`（含 `?variant=thumb`、`?download=1`）改写为 `<basePath>/uploads/<文件名>`；
+4. 写入 `out/.nojekyll`（避免 GitHub Pages 忽略 `_next` 目录）与 `out/admin/index.html`（静态版后台说明页）。
+
+部署在自有域名根目录时：`STATIC_BASE_PATH="" npm run build:static`。
+
+### 11.2 发布到 GitHub Pages
+
+```bash
+# 将 out/ 目录推到 gh-pages 分支（在仓库外另建临时目录，避免污染 main 工作区）
+mkdir ../gh-pages-publish && cp -r out/. ../gh-pages-publish/
+cd ../gh-pages-publish && git init -b gh-pages && git add -A -f && git commit -m "publish static site"
+git remote add origin https://github.com/qingqq288/youth-ai-governance.git
+git push --force origin gh-pages
+```
+
+仓库 Settings → Pages → Source 选择 `Deploy from a branch` → `gh-pages` / `/ (root)`，保存后访问：
+
+**https://qingqq288.github.io/youth-ai-governance/**
+
+### 11.3 两种运行模式的区别
+
+| 能力 | 服务端模式（`npm run build && npm start`） | 静态模式（`npm run build:static`） |
+|---|---|---|
+| 公开页面 | 实时读取 SQLite | 构建时预渲染为 HTML |
+| 管理后台 / 上传 / 登录 | 可用（`/admin`） | 不包含（`/admin` 为说明页） |
+| 修改内容 | 后台在线改，立即生效 | 改本地 `data/app.db` 或后台改完后重新 `build:static` 并推送 `gh-pages` |
+| 托管成本 | 需要服务器 | GitHub Pages 免费、不休眠 |
+
+> 静态模式下 `app/(site)/layout.js` 通过 `connection()` 在运行时保持动态渲染；`STATIC_EXPORT=1` 时跳过该调用以便预渲染（Next 要求路由段配置为字面量，不能用条件表达式导出 `dynamic`）。

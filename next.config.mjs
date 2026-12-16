@@ -1,5 +1,12 @@
 /** @type {import('next').NextConfig} */
 const isDev = process.env.NODE_ENV !== 'production';
+
+// 静态导出模式（用于 GitHub Pages 等纯静态托管）：
+//   STATIC_EXPORT=1 STATIC_BASE_PATH=/youth-ai-governance npm run build:static
+// 该模式下只构建 app/(site) 下的公开页面，app/api 与 app/admin 的 *.server.js 不参与构建。
+const isStatic = process.env.STATIC_EXPORT === '1';
+const basePath = isStatic ? (process.env.STATIC_BASE_PATH || '') : '';
+
 const contentSecurityPolicy = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ''}`,
@@ -16,12 +23,17 @@ const contentSecurityPolicy = [
 ].join('; ');
 
 const nextConfig = {
-  serverExternalPackages: ['better-sqlite3', 'sharp'],
+  // 静态模式不匹配 *.server.js，因此 API 路由与管理后台不会进入导出产物
+  pageExtensions: isStatic ? ['js', 'jsx'] : ['js', 'jsx', 'server.js', 'server.jsx'],
+  ...(isStatic
+    ? { output: 'export', trailingSlash: true, basePath, images: { unoptimized: true } }
+    : {
+        serverExternalPackages: ['better-sqlite3', 'sharp'],
+        experimental: { serverActions: { bodySizeLimit: '2mb' } },
+      }),
   poweredByHeader: false,
-  experimental: {
-    serverActions: { bodySizeLimit: '2mb' },
-  },
   async headers() {
+    if (isStatic) return [];
     return [
       {
         source: '/:path*',
